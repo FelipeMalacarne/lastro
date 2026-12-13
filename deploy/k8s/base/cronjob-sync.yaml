@@ -14,6 +14,9 @@ spec:
   failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
+      # A finished Job, failed or not, is deleted after a day. Without it a failed
+      # run stays until three newer runs fail, and KubeJobFailed fires all along.
+      ttlSecondsAfterFinished: 86400
       backoffLimit: 2
       template:
         metadata:
